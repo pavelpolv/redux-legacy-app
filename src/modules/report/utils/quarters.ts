@@ -4,15 +4,16 @@ import { API_DATE_FORMAT } from './dateFormat';
 
 const toQuarter = (date: Dayjs): Quarter => {
   const quarterIndex = Math.floor(date.month() / 3);
-  const start = date.month(quarterIndex * 3).startOf('month');
-  const end = start.add(2, 'month').endOf('month');
+  const quarterStart = date.month(quarterIndex * 3).date(1);
+  const quarterEnd = quarterStart.add(3, 'month').subtract(1, 'day');
   const number = quarterIndex + 1;
+  const year = quarterStart.year();
 
   return {
-    key: `${start.year()}-Q${number}`,
-    label: `${number} кв. ${start.year()}`,
-    startDate: start.format(API_DATE_FORMAT),
-    endDate: end.format(API_DATE_FORMAT),
+    key: `${year}-Q${number}`,
+    label: `${number} кв. ${year}`,
+    startDate: quarterStart.startOf('year').format(API_DATE_FORMAT),
+    endDate: quarterEnd.format(API_DATE_FORMAT),
   };
 };
 

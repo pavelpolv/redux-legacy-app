@@ -14,7 +14,7 @@ export const buildExportRequest = (
 
   const periods = quarters
     .filter((quarter) => params.quarterKeys.includes(quarter.key))
-    .sort((a, b) => a.startDate.localeCompare(b.startDate))
+    .sort((a, b) => a.endDate.localeCompare(b.endDate))
     .map(({ startDate, endDate }) => ({ startDate, endDate }));
 
   if (!periods.length) return null;
